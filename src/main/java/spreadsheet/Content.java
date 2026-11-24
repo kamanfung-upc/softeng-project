@@ -1,10 +1,12 @@
 package spreadsheet;
 
+import spreadsheet.formula.Parser;
+
 public abstract class Content {
 
     public static Content of(String text) {
         if (text.startsWith("=")) {
-            return new FormulaContent(text);
+            return new FormulaContent(text, Parser.parse(text.substring(1)));
         }
 
         if (text.matches("-?\\d+(\\.\\d+)?")) {
