@@ -90,7 +90,7 @@ class ParserTest {
     @Test
     void syntaxErrorsAreRejected() {
         for (String formula : new String[] {"", "1+", "+1", "1 2", "(1", "1)", "()", "1 $ 2", "1.",
-                "SUMA()", "SUMA(1;;2)", "SUMA 1", "FOO(1)", "(1;2)", "A1:", "1 e3"}) {
+                "SUMA()", "SUMA(1;;2)", "SUMA 1", "FOO(1)", "(1;2)", "A1:", "1 e3", "٣+1", "é1"}) {
             SpreadsheetException e = assertThrows(SpreadsheetException.class, () -> value(formula), formula);
             assertTrue(e.getMessage().startsWith("Syntax error"), formula + " -> " + e.getMessage());
         }
