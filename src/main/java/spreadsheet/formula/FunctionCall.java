@@ -1,7 +1,10 @@
 package spreadsheet.formula;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import spreadsheet.Coordinate;
 import spreadsheet.Spreadsheet;
 import spreadsheet.SpreadsheetException;
 
@@ -27,5 +30,18 @@ public class FunctionCall implements Expression {
         }
 
         return function.apply(values);
+    }
+
+    @Override
+    public Set<Coordinate> references() {
+        Set<Coordinate> references = new HashSet<>();
+
+        for (Argument argument : arguments) {
+
+            references.addAll(argument.references());
+        }
+
+        return references;
+        
     }
 }

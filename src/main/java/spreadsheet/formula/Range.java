@@ -1,7 +1,9 @@
 package spreadsheet.formula;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import spreadsheet.Coordinate;
 import spreadsheet.Spreadsheet;
 
@@ -18,6 +20,7 @@ public class Range implements Argument {
         List<Coordinate> coordinates = new ArrayList<>();
 
         for (int col = upperLeft.getColumnIndex(); col <= bottomRight.getColumnIndex(); col++) {
+            
             for (int row = upperLeft.getRow(); row <= bottomRight.getRow(); row++) {
                 coordinates.add(new Coordinate(Coordinate.columnName(col), row));
             }
@@ -36,7 +39,12 @@ public class Range implements Argument {
             }
         }
 
-        
+
         return values;
+    }
+
+    @Override
+    public Set<Coordinate> references() {
+        return new HashSet<>(getCoordinates());
     }
 }

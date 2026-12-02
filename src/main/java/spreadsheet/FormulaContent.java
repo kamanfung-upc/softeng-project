@@ -1,5 +1,6 @@
 package spreadsheet;
 
+import java.util.Set;
 import spreadsheet.formula.Expression;
 
 public class FormulaContent extends Content {
@@ -50,10 +51,26 @@ public class FormulaContent extends Content {
 
     @Override
     public double getNumber(Spreadsheet spreadsheet) {
-        if (root == null) {
-            throw new SpreadsheetException("Formula not evaluated: " + text);
+        if (value != null) {
+            return value;
         }
-        
-        return root.evaluate(spreadsheet);
+
+        throw new SpreadsheetException(
+            error != null ? error : "Formula not evaluated: " + text
+        );
+    }
+
+    @Override
+    public Set<Coordinate> getReferences() {
+        return root.references();
+    }
+
+    @Override
+    public void compute(Spreadsheet spreadsheet) {
+        try {
+            setValue(root.evaluate(spreadsheet));
+        } catch (SpreadsheetException e) {
+            setError(e.getMessage());
+        }
     }
 }

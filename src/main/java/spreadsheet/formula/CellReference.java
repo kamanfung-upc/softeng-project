@@ -1,5 +1,6 @@
 package spreadsheet.formula;
 
+import java.util.Set;
 import spreadsheet.Coordinate;
 import spreadsheet.Spreadsheet;
 
@@ -18,4 +19,11 @@ public class CellReference implements Expression {
     public double evaluate(Spreadsheet spreadsheet) {
         return spreadsheet.getNumber(coordinate);
     }
+
+    @Override
+    public Set<Coordinate> references() {
+        
+        return Set.of(coordinate);
+    }
+
 }

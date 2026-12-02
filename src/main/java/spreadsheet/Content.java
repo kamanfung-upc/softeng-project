@@ -1,5 +1,6 @@
 package spreadsheet;
 
+import java.util.Set;
 import spreadsheet.formula.Parser;
 
 public abstract class Content {
@@ -19,4 +20,12 @@ public abstract class Content {
     public abstract String getText();
 
     public abstract double getNumber(Spreadsheet spreadsheet);
+
+    public Set<Coordinate> getReferences() {
+        return Set.of();
+    }
+
+    public void compute(Spreadsheet spreadsheet) {
+        
+    }
 }

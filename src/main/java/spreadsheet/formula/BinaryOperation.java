@@ -1,5 +1,8 @@
 package spreadsheet.formula;
 
+import java.util.HashSet;
+import java.util.Set;
+import spreadsheet.Coordinate;
 import spreadsheet.Spreadsheet;
 import spreadsheet.SpreadsheetException;
 
@@ -31,5 +34,13 @@ public class BinaryOperation implements Expression {
                 return a / b;
             default: throw new SpreadsheetException("Unknown operator: " + operator);
         }
+    }
+
+    @Override
+    public Set<Coordinate> references() {
+        Set<Coordinate> references = new HashSet<>(left.references());
+        references.addAll(right.references());
+
+        return references;
     }
 }
