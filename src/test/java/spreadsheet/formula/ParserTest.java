@@ -89,7 +89,7 @@ class ParserTest {
 
     @Test
     void syntaxErrorsAreRejected() {
-        for (String formula : new String[] {"", "1+", "+1", "1 2", "(1", "1)", "()", "1 $ 2", "1.",
+        for (String formula : new String[] {"", "1+", "-", "2*-", "*1", "1 2", "(1", "1)", "()", "1 $ 2", "1.",
                 "SUMA()", "SUMA(1;;2)", "SUMA 1", "FOO(1)", "(1;2)", "A1:", "1 e3", "٣+1", "é1"}) {
             SpreadsheetException e = assertThrows(SpreadsheetException.class, () -> value(formula), formula);
             assertTrue(e.getMessage().startsWith("Syntax error"), formula + " -> " + e.getMessage());
@@ -97,8 +97,23 @@ class ParserTest {
     }
 
     @Test
+    void unaryOperators() {
+        set("A1", "4");
+        assertEquals(-3, value("-3"));
+        assertEquals(5, value("+5"));
+        assertEquals(-6, value("2*-3"));
+        assertEquals(-6, value("-2*3"));
+        assertEquals(3, value("--3"));
+        assertEquals(2, value("1--1"));
+        assertEquals(-3, value("-(1+2)"));
+        assertEquals(-4, value("-A1"));
+        assertEquals(1, value("SUMA(-1;2)"));
+    }
+
+    @Test
     void aRangeCannotBeAnOperand() {
         assertThrows(SpreadsheetException.class, () -> Parser.parse("A1:B2"));
         assertThrows(SpreadsheetException.class, () -> Parser.parse("1+A1:B2"));
+        assertThrows(SpreadsheetException.class, () -> Parser.parse("-A1:B2"));
     }
 }

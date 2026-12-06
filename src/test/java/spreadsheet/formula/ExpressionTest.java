@@ -28,31 +28,38 @@ class ExpressionTest {
 
     @Test
     void onePlusTwo() {
-        Expression e = new BinaryOperation('+', number(1), number(2));
+        Expression e = new BinaryOperation(Operator.ADD, number(1), number(2));
         assertEquals(3, e.evaluate(spreadsheet));
     }
 
     @Test
     void threeTimesFivePlusFour() {
-        Expression e = new BinaryOperation('+', new BinaryOperation('*', number(3), number(5)), number(4));
+        Expression e = new BinaryOperation(Operator.ADD, new BinaryOperation(Operator.MULTIPLY, number(3), number(5)), number(4));
         assertEquals(19, e.evaluate(spreadsheet));
     }
 
     @Test
     void parenthesesChangeTheTree() {
-        Expression e = new BinaryOperation('*', number(3), new BinaryOperation('+', number(5), number(4)));
+        Expression e = new BinaryOperation(Operator.MULTIPLY, number(3), new BinaryOperation(Operator.ADD, number(5), number(4)));
         assertEquals(27, e.evaluate(spreadsheet));
     }
 
     @Test
     void subtractionAndDivision() {
-        Expression e = new BinaryOperation('/', new BinaryOperation('-', number(10), number(4)), number(4));
+        Expression e = new BinaryOperation(Operator.DIVIDE, new BinaryOperation(Operator.SUBTRACT, number(10), number(4)), number(4));
         assertEquals(1.5, e.evaluate(spreadsheet));
     }
 
     @Test
+    void negationChangesTheSign() {
+        set("A1", "4");
+        assertEquals(-4, new Negation(cell("A1")).evaluate(spreadsheet));
+        assertEquals("[A1]", new Negation(cell("A1")).references().toString());
+    }
+
+    @Test
     void divisionByZeroIsAnError() {
-        Expression e = new BinaryOperation('/', number(1), number(0));
+        Expression e = new BinaryOperation(Operator.DIVIDE, number(1), number(0));
         assertThrows(SpreadsheetException.class, () -> e.evaluate(spreadsheet));
     }
 
@@ -60,7 +67,7 @@ class ExpressionTest {
     void cellReferencesUseTheValueOfTheCell() {
         set("A1", "4");
         set("B1", "2.5");
-        Expression e = new BinaryOperation('*', cell("A1"), cell("B1"));
+        Expression e = new BinaryOperation(Operator.MULTIPLY, cell("A1"), cell("B1"));
         assertEquals(10, e.evaluate(spreadsheet));
     }
 
@@ -70,9 +77,9 @@ class ExpressionTest {
         set("C2", "2");
         set("B1", "4");
         spreadsheet.setContent(Coordinate.parse("A1"),
-                new FormulaContent("=C1+C2", new BinaryOperation('+', cell("C1"), cell("C2"))));
+                new FormulaContent("=C1+C2", new BinaryOperation(Operator.ADD, cell("C1"), cell("C2"))));
 
-        Expression c3 = new BinaryOperation('+', cell("A1"), cell("B1"));
+        Expression c3 = new BinaryOperation(Operator.ADD, cell("A1"), cell("B1"));
         assertEquals(3, spreadsheet.getNumber(Coordinate.parse("A1")));
         assertEquals(7, c3.evaluate(spreadsheet));
     }
@@ -80,7 +87,7 @@ class ExpressionTest {
     @Test
     void referenceToTextThatIsNotANumberIsAnError() {
         set("B3", "TOTAL");
-        Expression e = new BinaryOperation('+', number(1), cell("B3"));
+        Expression e = new BinaryOperation(Operator.ADD, number(1), cell("B3"));
         assertThrows(SpreadsheetException.class, () -> e.evaluate(spreadsheet));
     }
 

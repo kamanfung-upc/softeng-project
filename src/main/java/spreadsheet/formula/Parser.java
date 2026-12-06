@@ -42,11 +42,14 @@ public class Parser {
         if (expectOperand) {
             throw error("Expected a value", end);
         }
+
         while (!operators.isEmpty()) {
             Token top = operators.pop();
-            if (top.type() != Token.Type.OPERATOR) {
+
+            if (!isOperator(top)) {
                 throw error("Missing ')'", top.position());
             }
+
             apply(top);
         }
         return expression(output.pop());
@@ -76,13 +79,34 @@ public class Parser {
     }
 
     private void operator(Token token) {
-        check(false, token);
-        while (!operators.isEmpty() && operators.peek().type() == Token.Type.OPERATOR
+        if (expectOperand) {
+            unary(token);
+            return;
+        }
+
+        while (!operators.isEmpty() && isOperator(operators.peek())
                 && precedence(operators.peek()) >= precedence(token)) {
             apply(operators.pop());
         }
+
         operators.push(token);
         expectOperand = true;
+    }
+
+    private void unary(Token token) {
+
+        if (token.text().equals("-")) {
+            operators.push(
+                new Token(
+                    Token.Type.UNARY_MINUS, 
+                    token.text(), 
+                    token.position()
+                )
+            );
+
+        } else if (!token.text().equals("+")) {
+            check(false, token);
+        }
     }
 
     private void leftParen(Token token) {
@@ -127,19 +151,32 @@ public class Parser {
     }
 
     private Token popUntilOpen(Token token) {
-        while (!operators.isEmpty() && operators.peek().type() == Token.Type.OPERATOR) {
+        while (!operators.isEmpty() && isOperator(operators.peek())) {
             apply(operators.pop());
         }
+
         if (operators.isEmpty()) {
             throw error("Missing '('", token.position());
         }
+
         return operators.peek();
     }
 
     private void apply(Token operator) {
+        if (operator.type() == Token.Type.UNARY_MINUS) {
+            output.push(new Negation(expression(output.pop())));
+            return;
+        }
+
         Expression right = expression(output.pop());
         Expression left = expression(output.pop());
-        output.push(new BinaryOperation(operator.text().charAt(0), left, right));
+        output.push(
+            new BinaryOperation(
+                Operator.of(operator.text().charAt(0)), 
+                left, 
+                right
+            )
+        );
     }
 
     private void check(boolean operandExpected, Token token) {
@@ -149,8 +186,19 @@ public class Parser {
         }
     }
 
+    private static boolean isOperator(Token token) {
+        return (
+            token.type() == Token.Type.OPERATOR || 
+            token.type() == Token.Type.UNARY_MINUS
+        );
+    }
+
     private static int precedence(Token operator) {
-        return operator.text().equals("*") || operator.text().equals("/") ? 2 : 1;
+        if (operator.type() == Token.Type.UNARY_MINUS) {
+            return 3;
+        }
+
+        return Operator.of(operator.text().charAt(0)).getPrecedence();
     }
 
     private static Range range(String text) {
