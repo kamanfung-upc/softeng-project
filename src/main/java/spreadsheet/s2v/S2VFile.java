@@ -3,9 +3,9 @@ package spreadsheet.s2v;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 import spreadsheet.Cell;
+import spreadsheet.CellIterator;
 import spreadsheet.Content;
 import spreadsheet.Coordinate;
 import spreadsheet.FormulaContent;
@@ -45,24 +45,38 @@ public class S2VFile {
                 }
 
                 spreadsheet.setContent(new Coordinate(Coordinate.columnName(col), row), Content.of(field));
+           
             }
         }
         return spreadsheet;
     }
 
     public void save(Spreadsheet spreadsheet) {
-        int lastRow = 0;
+        StringBuilder text = new StringBuilder();
+        CellIterator cells = spreadsheet.iterator();
 
-        for (Cell cell : spreadsheet.getCells()) {
-            if (cell.getContent() != null) {
-                lastRow = Math.max(lastRow, cell.getCoordinate().getRow());
+        int row = 1;
+        int col = 1;
+
+        while (cells.hasNext()) {
+            Cell cell = cells.next();
+
+            while (row < cell.getCoordinate().getRow()) {
+                text.append('\n');
+                row++;
+                col = 1;
             }
+
+            while (col < cell.getCoordinate().getColumnIndex()) {
+                text.append(';');
+                col++;
+            }
+
+            text.append(field(cell.getContent()));
         }
 
-        StringBuilder text = new StringBuilder();
-
-        for (int row = 1; row <= lastRow; row++) {
-            text.append(line(spreadsheet, row)).append('\n');
+        if (!text.isEmpty()) {
+            text.append('\n');
         }
 
         try {
@@ -72,24 +86,14 @@ public class S2VFile {
         }
     }
 
-    private String line(Spreadsheet spreadsheet, int row) {
-        int lastCol = 0;
-        for (Cell cell : spreadsheet.getCells()) {
-            if (cell.getContent() != null && cell.getCoordinate().getRow() == row) {
-                lastCol = Math.max(lastCol, cell.getCoordinate().getColumnIndex());
-            }
+    private static String field(Content content) {
+        String text = content.getText();
+
+        if (content instanceof FormulaContent) {
+            text = text.replace(';', ',');
         }
 
-        List<String> fields = new ArrayList<>();
-        for (int col = 1; col <= lastCol; col++) {
-            Content content = spreadsheet.getContent(new Coordinate(Coordinate.columnName(col), row));
-            String text = content == null ? "" : content.getText();
-            if (content instanceof FormulaContent) {
-                text = text.replace(';', ',');
-            }
-            fields.add(text);
-        }
-        
-        return String.join(";", fields);
+        return text;
     }
+    
 }

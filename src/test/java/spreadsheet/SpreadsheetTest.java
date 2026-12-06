@@ -42,6 +42,22 @@ class SpreadsheetTest {
     }
 
     @Test
+    void cellsAreIteratedRowByRow() {
+        set("C3", "1");
+        set("B1", "2");
+        set("A2", "3");
+        set("C1", "4");
+        StringBuilder order = new StringBuilder();
+        CellIterator it = spreadsheet.iterator();
+
+        while (it.hasNext()) {
+            order.append(it.next().getCoordinate()).append(' ');
+        }
+
+        assertEquals("B1 C1 A2 C3 ", order.toString());
+    }
+
+    @Test
     void dependentCellsAreRecomputedAfterAnEdit() {
         set("A1", "=C1+C2");
         set("B1", "4");
