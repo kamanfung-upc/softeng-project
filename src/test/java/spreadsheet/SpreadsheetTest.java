@@ -95,6 +95,18 @@ class SpreadsheetTest {
     }
 
     @Test
+    void emptyContentClearsTheCell() {
+        set("A1", "2");
+        set("A2", "4");
+        set("A3", "6");
+        set("B1", "=PROMEDIO(A1:A3)");
+        set("A3", "");
+
+        assertNull(spreadsheet.getContent(Coordinate.parse("A3")));
+        assertEquals(3, formula("B1").getValue());
+    }
+
+    @Test
     void formulaKeepsItsErrorUntilItCanBeComputedAgain() {
         set("A1", "=1/B1");
         set("C1", "=A1+1");

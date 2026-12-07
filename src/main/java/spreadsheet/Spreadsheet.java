@@ -38,10 +38,16 @@ public class Spreadsheet {
 
         graph.set(coordinate, references);
 
-        cells.computeIfAbsent(coordinate, Cell::new).setContent(content);
+        if (content.getText().isEmpty()) {
+            cells.remove(coordinate);
+        } else {
+            cells.computeIfAbsent(coordinate, Cell::new).setContent(content);
+        }
 
         for (Coordinate dependent : graph.order(coordinate)) {
-            getContent(dependent).compute(this);
+            if (cells.containsKey(dependent)) {
+                getContent(dependent).compute(this);
+            }
         }
 
     }
