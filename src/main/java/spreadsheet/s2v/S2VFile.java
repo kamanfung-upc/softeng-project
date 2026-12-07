@@ -44,7 +44,13 @@ public class S2VFile {
                     field = field.replace(',', ';');
                 }
 
-                spreadsheet.setContent(new Coordinate(Coordinate.columnName(col), row), Content.of(field));
+                Coordinate coordinate = new Coordinate(Coordinate.columnName(col), row);
+
+                try {
+                    spreadsheet.setContent(coordinate, Content.of(field));
+                } catch (SpreadsheetException e) {
+                    throw new SpreadsheetException("Cell " + coordinate + ": " + e.getMessage());
+                }
            
             }
         }

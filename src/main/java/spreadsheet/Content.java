@@ -7,7 +7,7 @@ public abstract class Content {
 
     public static Content of(String text) {
         if (text.startsWith("=")) {
-            return new FormulaContent(text, Parser.parse(text.substring(1)));
+            return new FormulaContent(text, Parser.parse(text));
         }
 
         if (text.matches("-?\\d+(\\.\\d+)?")) {

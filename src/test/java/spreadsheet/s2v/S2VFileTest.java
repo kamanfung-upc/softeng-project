@@ -86,4 +86,13 @@ class S2VFileTest {
     void missingFileIsAnError() {
         assertThrows(SpreadsheetException.class, () -> new S2VFile(dir.resolve("missing.s2v").toString()).load());
     }
+
+    @Test
+    void aSyntaxErrorSaysWhichCellHasIt() throws IOException {
+        Path file = dir.resolve("bad.s2v");
+        Files.writeString(file, "1;2\n;=1+\n");
+
+        SpreadsheetException e = assertThrows(SpreadsheetException.class, () -> new S2VFile(file.toString()).load());
+        assertEquals("Cell B2: Syntax error at 4: Expected a value", e.getMessage());
+    }
 }

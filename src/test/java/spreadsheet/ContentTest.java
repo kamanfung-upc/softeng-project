@@ -53,4 +53,10 @@ class ContentTest {
     void formulaWithoutExpressionCannotGiveANumber() {
         assertThrows(SpreadsheetException.class, () -> new FormulaContent("=1+2").getNumber(spreadsheet));
     }
+
+    @Test
+    void syntaxErrorsCountPositionsFromTheEqualsSign() {
+        SpreadsheetException e = assertThrows(SpreadsheetException.class, () -> Content.of("=1 $ 2"));
+        assertEquals("Syntax error at 4: Unexpected character '$'", e.getMessage());
+    }
 }

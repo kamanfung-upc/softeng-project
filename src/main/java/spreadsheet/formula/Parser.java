@@ -215,7 +215,7 @@ public class Parser {
 
 
     private static SpreadsheetException error(String message, int position) {
-        return new SpreadsheetException("Syntax error at " + position + ": " + message);
+        return new SpreadsheetException("Syntax error at " + (position + 1) + ": " + message);
     }
 
 }

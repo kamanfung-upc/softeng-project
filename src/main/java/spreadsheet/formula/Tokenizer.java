@@ -10,6 +10,7 @@ public class Tokenizer {
 
     public Tokenizer(String text) {
         this.text = text;
+        this.pos = text.startsWith("=") ? 1 : 0;
     }
 
     public List<Token> tokenize() {
@@ -121,6 +122,6 @@ public class Tokenizer {
     }
 
     private SpreadsheetException error(String message, int position) {
-        return new SpreadsheetException("Syntax error at " + position + ": " + message);
+        return new SpreadsheetException("Syntax error at " + (position + 1) + ": " + message);
     }
 }
