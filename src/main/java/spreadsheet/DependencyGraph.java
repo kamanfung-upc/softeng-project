@@ -12,6 +12,7 @@ import java.util.Set;
 
 public class DependencyGraph {
     private final Map<Coordinate, Set<Coordinate>> dependents = new HashMap<>();
+    private final Map<Coordinate, Set<Coordinate>> precedents = new HashMap<>();
 
     public List<Coordinate> findCycle(Coordinate cell, Set<Coordinate> references) {
         
@@ -26,9 +27,11 @@ public class DependencyGraph {
     }
 
     public void set(Coordinate cell, Set<Coordinate> references) {
-        for (Set<Coordinate> set : dependents.values()) {
-            set.remove(cell);
+        for (Coordinate precedent : precedents.getOrDefault(cell, Set.of())) {
+            dependents.get(precedent).remove(cell);
         }
+
+        precedents.put(cell, references);
 
         for (Coordinate reference : references) {
             dependents.computeIfAbsent(reference, c -> new HashSet<>()).add(cell);
