@@ -1,0 +1,229 @@
+% Spreadsheet. Final report of the Software Architecture course project.
+% Master CoDaS, UPC. Compiles with pdfLaTeX (Overleaf default).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{cite}
+\usepackage{parskip}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+
+\graphicspath{{img/}}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Shows img/<file> if it exists, and a box with the file name until it does.
+\newcommand{\diagram}[2][width=\textwidth]{%
+  \IfFileExists{img/#2}%
+    {\includegraphics[#1]{#2}}%
+    {\fbox{\parbox[c][5cm][c]{0.95\textwidth}{\centering\ttfamily img/#2}}}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Cover
+\begin{titlepage}
+\centering
+\includegraphics[width=0.42\textwidth]{upc-logo.png}\par
+\vspace{0.5cm}
+{\small\scshape Escola d'Enginyeria de Telecomunicació i Aeroespacial de Castelldefels\par}
+\vspace{0.15cm}
+{\normalsize Erasmus Mundus Master in Communications Engineering and Data Science (CoDaS)\par}
+\vspace{0.15cm}
+{\normalsize Software Architecture\par}
+
+\vfill
+
+{\large\scshape Course Project\par}
+\vspace{0.6cm}
+{\Huge\bfseries Spreadsheet\par}
+\vspace{0.6cm}
+{\color{black!60}\rule{0.35\textwidth}{0.6pt}\par}
+\vspace{0.6cm}
+{\Large Final report\par}
+
+\vfill
+
+\begin{tabular}{@{}r@{\hspace{0.8em}}l@{}}
+\textbf{Author} & Ka Man Fung Ng \\[0.25cm]
+\textbf{Lecturers} & Juan Carlos Cruellas \\
+ & Juan López Rubio \\[0.25cm]
+\textbf{Academic year} & 2026--2027 \\
+\end{tabular}\par
+\vspace{1.2cm}
+{\normalsize Castelldefels, January 2027\par}
+\vspace{0.4cm}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------- 1
+\section{Introduction}
+\label{sec:introduction}
+
+% What the program does and how the report is organised.
+
+% ---------------------------------------------------------------- 2
+\section{Functionality}
+\label{sec:functionality}
+
+\subsection{Use cases}
+\label{sec:usecases}
+
+% The use cases of Deliverable 1 and the menu option of each one.
+
+\subsection{Working functionalities}
+\label{sec:working}
+
+% The items of the project delivery list and which ones work.
+
+% ---------------------------------------------------------------- 3
+\section{Architecture}
+\label{sec:architecture}
+
+% The packages, what each one is responsible for and how they depend on each other.
+
+\begin{figure}[H]
+\centering
+\diagram{packages.png}
+\caption{Packages of the program.}
+\label{fig:packages}
+\end{figure}
+
+% ---------------------------------------------------------------- 4
+\section{Implementation}
+\label{sec:implementation}
+
+% One subsection per feature, with its class diagram and the decisions taken in it.
+
+\subsection{Spreadsheet and cells}
+\label{sec:spreadsheet}
+
+\begin{figure}[H]
+\centering
+\diagram{class-spreadsheet.png}
+\caption{Class diagram of the spreadsheet and its cells.}
+\label{fig:class-spreadsheet}
+\end{figure}
+
+\subsection{Loading and saving S2V files}
+\label{sec:s2v}
+
+\begin{figure}[H]
+\centering
+\diagram{class-s2v.png}
+\caption{Class diagram of loading and saving.}
+\label{fig:class-s2v}
+\end{figure}
+
+\subsection{Formula evaluation}
+\label{sec:evaluation}
+
+% Operators, cell references, functions and ranges.
+
+\begin{figure}[H]
+\centering
+\diagram{class-formula.png}
+\caption{Class diagram of the formula tree.}
+\label{fig:class-formula}
+\end{figure}
+
+\subsection{Formula parser}
+\label{sec:parser}
+
+\begin{figure}[H]
+\centering
+\diagram{class-parser.png}
+\caption{Class diagram of the parser.}
+\label{fig:class-parser}
+\end{figure}
+
+\subsection{Dependencies, cycles and recomputation}
+\label{sec:dependencies}
+
+\begin{figure}[H]
+\centering
+\diagram{class-dependencies.png}
+\caption{Class diagram of the dependency graph.}
+\label{fig:class-dependencies}
+\end{figure}
+
+\subsection{Controller and user interface}
+\label{sec:ui}
+
+\begin{figure}[H]
+\centering
+\diagram{class-ui.png}
+\caption{Class diagram of the controller and the user interface.}
+\label{fig:class-ui}
+\end{figure}
+
+% ---------------------------------------------------------------- 5
+\section{Design decisions and patterns}
+\label{sec:design}
+
+\subsection{Design patterns}
+\label{sec:patterns}
+
+% For each pattern, the classes that take part in it and what it improves.
+
+\subsection{GRASP patterns}
+\label{sec:grasp}
+
+% How the responsibilities were assigned to the classes.
+
+\subsection{Other design decisions}
+\label{sec:decisions}
+
+\subsection{Patterns not used}
+\label{sec:notused}
+
+% Patterns that were considered and why they would not improve the design.
+
+% ---------------------------------------------------------------- 6
+\section{Testing}
+\label{sec:testing}
+
+% The JUnit test classes, what each one covers and how to run them.
+
+% ---------------------------------------------------------------- 7
+\section{Building and running}
+\label{sec:running}
+
+% Java 21 and Maven, how to open the project in IntelliJ and how to start the program.
+
+% ---------------------------------------------------------------- 8
+\section{Conclusion}
+\label{sec:conclusion}
+
+% ---------------------------------------------------------------- References
+\clearpage\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\begin{thebibliography}{9}
+\raggedright\small
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+
+\bibitem{gof} E. Gamma, R. Helm, R. Johnson, and J. Vlissides, \emph{Design Patterns: Elements of Reusable Object-Oriented Software}. Reading, MA, USA: Addison-Wesley, 1994.
+
+\bibitem{larman} C. Larman, \emph{Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development}, 3rd~ed. Upper Saddle River, NJ, USA: Prentice Hall, 2004.
+
+\end{thebibliography}
+
+\end{document}
