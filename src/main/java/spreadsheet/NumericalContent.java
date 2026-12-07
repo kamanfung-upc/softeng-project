@@ -12,11 +12,15 @@ public class NumericalContent extends Content {
 
     @Override
     public String getText() {
-        return BigDecimal.valueOf(number).stripTrailingZeros().toPlainString();
+        return format(number);
     }
 
     @Override
     public double getNumber(Spreadsheet spreadsheet) {
         return number;
+    }
+
+    public static String format(double number) {
+        return BigDecimal.valueOf(number).stripTrailingZeros().toPlainString();
     }
 }

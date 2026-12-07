@@ -21,6 +21,10 @@ public abstract class Content {
 
     public abstract double getNumber(Spreadsheet spreadsheet);
 
+    public String getValueText() {
+        return getText();
+    }
+
     public Set<Coordinate> getReferences() {
         return Set.of();
     }

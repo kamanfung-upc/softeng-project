@@ -50,6 +50,15 @@ public class FormulaContent extends Content {
     }
 
     @Override
+    public String getValueText() {
+        if (value != null) {
+            return NumericalContent.format(value);
+        }
+
+        return "#ERROR: " + error;
+    }
+
+    @Override
     public double getNumber(Spreadsheet spreadsheet) {
         if (value != null) {
             return value;
