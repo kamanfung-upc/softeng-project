@@ -77,7 +77,13 @@ public class FormulaContent extends Content {
     @Override
     public void compute(Spreadsheet spreadsheet) {
         try {
-            setValue(root.evaluate(spreadsheet));
+            double result = root.evaluate(spreadsheet);
+
+            if (Double.isFinite(result)) {
+                setValue(result);
+            } else {
+                setError("Number out of range");
+            }
         } catch (SpreadsheetException e) {
             setError(e.getMessage());
         }

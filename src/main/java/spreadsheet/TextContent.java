@@ -1,5 +1,7 @@
 package spreadsheet;
 
+import java.math.BigDecimal;
+
 public class TextContent extends Content {
     private final String text;
 
@@ -19,7 +21,7 @@ public class TextContent extends Content {
         }
         
         try {
-            return Double.parseDouble(text);
+            return new BigDecimal(text.strip()).doubleValue();
         } catch (NumberFormatException e) {
             throw new SpreadsheetException("Text is not a number: " + text);
         }

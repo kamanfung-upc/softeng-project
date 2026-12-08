@@ -6,6 +6,10 @@ public class NumericalContent extends Content {
     private final double number;
 
     public NumericalContent(double number) {
+        if (!Double.isFinite(number)) {
+            throw new SpreadsheetException("Number out of range");
+        }
+
         this.number = number;
     }
     

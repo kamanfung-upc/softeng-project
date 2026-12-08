@@ -59,4 +59,10 @@ class ContentTest {
         SpreadsheetException e = assertThrows(SpreadsheetException.class, () -> Content.of("=1 $ 2"));
         assertEquals("Syntax error at 4: Unexpected character '$'", e.getMessage());
     }
+
+    @Test
+    void textCannotContainASemicolon() {
+        assertThrows(SpreadsheetException.class, () -> Content.of("a;b"));
+        assertInstanceOf(FormulaContent.class, Content.of("=SUMA(1;2)"));
+    }
 }

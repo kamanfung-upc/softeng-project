@@ -119,4 +119,17 @@ class SpreadsheetTest {
         assertEquals(1.5, formula("C1").getValue());
         assertNull(formula("C1").getError());
     }
+
+    @Test
+    void numbersThatAreNotFiniteAreErrors() {
+        set("A1", "NaN");
+        set("B1", "=A1+1");
+        assertEquals("Text is not a number: NaN", formula("B1").getError());
+
+        set("A2", "1" + "0".repeat(200));
+        set("B2", "=A2*A2");
+        assertEquals("Number out of range", formula("B2").getError());
+
+        assertThrows(SpreadsheetException.class, () -> set("A3", "9".repeat(400)));
+    }
 }

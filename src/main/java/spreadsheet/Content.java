@@ -14,6 +14,10 @@ public abstract class Content {
             return new NumericalContent(Double.parseDouble(text));
         }
         
+        if (text.contains(";")) {
+            throw new SpreadsheetException("Text cannot contain ';'");
+        }
+
         return new TextContent(text);
     }
 

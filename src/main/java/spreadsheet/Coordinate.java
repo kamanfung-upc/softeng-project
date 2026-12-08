@@ -3,6 +3,9 @@ package spreadsheet;
 import java.util.Objects;
 
 public class Coordinate {
+    private static final int MAX_ROW = 1048576;
+    private static final int MAX_COLUMN = 16384;
+
     private final String column;
     private final int row;
 
@@ -17,18 +20,19 @@ public class Coordinate {
             i++;
         }
 
-        if (i == 0 || i == text.length()) {
+        if (!text.matches("[A-Za-z]{1,3}[0-9]+")) {
             throw new SpreadsheetException("Invalid coordinate: " + text);
         }
 
         try {
             int row = Integer.parseInt(text.substring(i));
+            Coordinate coordinate = new Coordinate(text.substring(0, i).toUpperCase(), row);
             
-            if (row < 1) {
+            if (row < 1 || row > MAX_ROW || coordinate.getColumnIndex() > MAX_COLUMN) {
                 throw new SpreadsheetException("Invalid coordinate: " + text);
             }
 
-            return new Coordinate(text.substring(0, i).toUpperCase(), row);
+            return coordinate;
         } catch (NumberFormatException e) {
             throw new SpreadsheetException("Invalid coordinate: " + text);
         }
