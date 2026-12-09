@@ -1,0 +1,15 @@
+L examples/example.s2v
+P
+T A1
+V A1
+E D1 =12*4+5
+E D2 =D1+1
+E D1 10
+V D2
+E E1 =MAX(A1;C2;100)
+E E2 =SUMA(C1:C3)
+E F1 =F2
+E F2 =F1+2
+E B3 TOTAL SALES
+P
+S examples/saved.s2v

@@ -36,3 +36,6 @@ target/
 
 ### IntelliJ project files ###
 .idea/
+
+### Example output ###
+examples/saved.s2v
